@@ -1,0 +1,10 @@
+# Rule for mounting USB drives
+# KERNEL=="sd[a-z][0-9]", ACTION=="add", TAGS+="systemd", ENV{SYSTEMD_WANTS}="usb-mount@%k.service"
+# ENV{ID_FS_UUID}="YOUR_DRIVE_UUID", ENV{ID_FS_LABEL}="YOUR_DRIVE_LABEL",
+
+# A more generic rule for all USB drives that are partitions (e.g., sda1, sdb1)
+# This will trigger a systemd service that takes the device name as an argument.
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", KERNEL=="sd[a-z][0-9]", TAG+="systemd", ENV{SYSTEMD_WANTS}="video-looper-usb@%k.service"
+
+# Rule for unmounting when removed
+ACTION=="remove", SUBSYSTEM=="block", ENV{DEVTYPE}=="partition", KERNEL=="sd[a-z][0-9]", RUN+="/usr/local/bin/usb_unmount.sh %k"

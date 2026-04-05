@@ -1,0 +1,7 @@
+[Unit]
+Description=Video looper USB handler for %i
+After=multi-user.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/video_looper_process.sh %i
